@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langcache-router"
+version = "0.1.0"
+description = "A Redis-based routing system for LangCache blue-green deployments"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Tyler Hutcherson", email = "tyler.hutcherson@redis.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Database :: Front-Ends",
+]
+keywords = ["langcache", "redis", "caching", "blue-green", "deployment", "routing"]
+requires-python = ">=3.9.2"
+dependencies = [
+    "langcache>=0.10.1",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "redis>=6.0.0",
+    "redisvl>=0.9.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+examples = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+    "openai>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/langcache-router"
+Documentation = "https://github.com/yourusername/langcache-router#readme"
+Repository = "https://github.com/yourusername/langcache-router.git"
+Issues = "https://github.com/yourusername/langcache-router/issues"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langcache_router"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/README.md",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+select = ["E", "F", "W", "I", "N", "UP", "S", "B", "A", "C4", "T20"]
+ignore = ["S101"]  # Allow assert statements in tests
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
