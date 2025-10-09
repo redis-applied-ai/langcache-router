@@ -97,7 +97,7 @@ async def flush_cache(client: LangCache, cache_id: str) -> bool:
         logger.info(f"Flushing cache: {cache_id}")
         
         # Use delete_query_async with empty attributes to flush all entries
-        await client.delete_query_async(attributes={})
+        await client.delete_query_async(attributes={"category": "all"})
         
         logger.info(f"Successfully flushed cache: {cache_id}")
         return True
