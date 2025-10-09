@@ -84,8 +84,10 @@ class LangCacheRouter:
                 cache_api_key_env_var=cache_api_key_env_var,
             )
 
-            # Store the Pydantic model as JSON in Redis
+            # Store the active instance config in Redis and force invalidate the cache
             self.redis_client.set(self.instance_key, config.model_dump_json())
+            cache = self.redis_client.get_cache()
+            cache.delete_by_redis_keys([self.instance_key])
 
             logger.info(f"Set active LangCache instance to {cache_id}")
             logger.info(f"Cache URL: {cache_url}")
@@ -204,6 +206,46 @@ class LangCacheRouter:
             self._cached_config_signature = None
         else:
             logger.debug("No cached client to clear")
+
+    def get_nonactive_config(self, blue_config: Dict[str, str], green_config: Dict[str, str]) -> Dict[str, str]:
+        """
+        Get the configuration for the non-active (inactive) deployment.
+        
+        This method determines which deployment is currently active and returns
+        the configuration for the opposite (inactive) deployment.
+        
+        Args:
+            blue_config: Blue deployment configuration dictionary with keys:
+                        cache_url, cache_id, cache_api_key_env_var
+            green_config: Green deployment configuration dictionary with keys:
+                         cache_url, cache_id, cache_api_key_env_var
+        
+        Returns:
+            Dictionary containing the inactive deployment configuration
+            
+        Raises:
+            ValueError: If no active configuration found or configurations are invalid
+            Exception: If unable to determine active deployment
+        """
+        try:
+            active_config = self.get_active_config()
+            active_cache_id = active_config.cache_id
+            
+            # Determine which deployment is inactive (opposite of active)
+            if active_cache_id == blue_config["cache_id"]:
+                logger.info(f"Active deployment: BLUE ({active_cache_id}) -> Returning GREEN config")
+                return green_config
+            elif active_cache_id == green_config["cache_id"]:
+                logger.info(f"Active deployment: GREEN ({active_cache_id}) -> Returning BLUE config")
+                return blue_config
+            else:
+                # If we can't match active deployment, default to green as inactive
+                logger.warning(f"Cannot determine active deployment (cache_id: {active_cache_id}), defaulting to GREEN as inactive")
+                return green_config
+                
+        except Exception as e:
+            logger.error(f"Failed to get nonactive config: {e}")
+            raise
 
     def get_status(self) -> Dict[str, any]:
         """

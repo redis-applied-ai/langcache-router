@@ -96,15 +96,27 @@ def deploy_new_version():
         print("Switched to Blue deployment")
 ```
 
-### LangCache Toggle Example
+## Scripts
+
+The `scripts/` directory contains utility scripts for managing and testing LangCache deployments:
+
+### `query_loop.py`
+Continuously queries LangCache with controlled concurrency until stopped, cycling through fixed sample queries.
 ```bash
-uv run python examples/demo_query_loop.py
+uv run python scripts/query_loop.py --max-concurrency 10
 ```
-And in another terminal run...
+
+### `load_entries.py` 
+Loads a specified number of unique entries to the inactive LangCache deployment for blue-green testing.
 ```bash
-uv run python examples/toggle_deployment.py
+uv run python scripts/load_entries.py 100 --max-concurrency 24
 ```
-These assume you have a working .env file filled out >>>
+
+### `toggle_deployment.py`
+Switches between blue and green LangCache deployments.
+```bash
+uv run python scripts/toggle_deployment.py
+```
 
 
 ### Environment Variables
@@ -116,14 +128,14 @@ Create a `.env` file in your project root:
 REDIS_URL=redis://localhost:6379
 
 # Blue Instance
-LANGCACHE_URL_1=https://blue.langcache.com
-LANGCACHE_CACHE_ID_1=blue-cache-id
-LANGCACHE_API_KEY_1=your-blue-api-key
+LANGCACHE_URL_BLUE=https://blue.langcache.com
+LANGCACHE_CACHE_ID_BLUE=blue-cache-id
+LANGCACHE_API_KEY_BLUE=your-blue-api-key
 
 # Green Instance  
-LANGCACHE_URL_2=https://green.langcache.com
-LANGCACHE_CACHE_ID_2=green-cache-id
-LANGCACHE_API_KEY_2=your-green-api-key
+LANGCACHE_URL_GREEN=https://green.langcache.com
+LANGCACHE_CACHE_ID_GREEN=green-cache-id
+LANGCACHE_API_KEY_GREEN=your-green-api-key
 ```
 
 ## Testing

@@ -15,14 +15,14 @@ load_dotenv()
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379")
 
 BLUE = {
-    "cache_url": os.environ.get("LANGCACHE_URL_1"),
-    "cache_id": os.environ.get("LANGCACHE_CACHE_ID_1"),
-    "cache_api_key_env_var": "LANGCACHE_API_KEY_1",
+    "cache_url": os.environ.get("LANGCACHE_URL_BLUE"),
+    "cache_id": os.environ.get("LANGCACHE_CACHE_ID_BLUE"),
+    "cache_api_key_env_var": "LANGCACHE_API_KEY_BLUE",
 }
 GREEN = {
-    "cache_url": os.environ.get("LANGCACHE_URL_2"),
-    "cache_id": os.environ.get("LANGCACHE_CACHE_ID_2"),
-    "cache_api_key_env_var": "LANGCACHE_API_KEY_2",
+    "cache_url": os.environ.get("LANGCACHE_URL_GREEN"),
+    "cache_id": os.environ.get("LANGCACHE_CACHE_ID_GREEN"),
+    "cache_api_key_env_var": "LANGCACHE_API_KEY_GREEN",
 }
 
 
